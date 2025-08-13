@@ -1,0 +1,17 @@
+--- a/ccm26ToFoam.C	2025-08-13 12:00:00.000000000 +0000
++++ b/ccm26ToFoam.C	2025-08-13 12:30:00.000000000 +0000
+@@ -1089,12 +1089,11 @@
+         {
+             mesh.cellZones().append
+             (
+                 new cellZone
+                 (
+                     zoneName,
+                     zoneCells[zoneI],
+-                    nValidCellZones,
+                     mesh.cellZones()
+                 )
+             );
+             nValidCellZones++;
+         }
+     }

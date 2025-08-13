@@ -1,0 +1,15 @@
+LIBCCMIO_DIR = $(HOME)/OpenFOAM/$(USER)-12/libccmio-2.6.1
+
+EXE_INC = \
+    -I$(LIB_SRC)/finiteVolume/lnInclude \
+    -I$(LIB_SRC)/meshTools/lnInclude \
+    -I$(LIBCCMIO_DIR)/libccmio \
+    -I$(LIBCCMIO_DIR)
+
+EXE_LIBS = \
+    -lfiniteVolume \
+    -lmeshTools \
+    -L$(LIBCCMIO_DIR)/lib/linux64_2.4-x86-glibc_2.2.5/debug-shared \
+    -Wl,-rpath,$(LIBCCMIO_DIR)/lib/linux64_2.4-x86-glibc_2.2.5/debug-shared \
+    -lccmio \
+    -ladf
